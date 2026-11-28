@@ -8,6 +8,13 @@ Every image and video in `public/`, where it is used, and what is known about it
 Before launch every row should read **licence confirmed** and, where people are
 recognisable, **consent confirmed** (children: written parental consent).
 
+## Added on `shop-kits-2627` — 26/27 kits (supplied by the club)
+
+| Image | Where used | Source | Licence | People recognisable? | Consent confirmed? | Status |
+|---|---|---|---|---|---|---|
+| `images/kit-day-2627.webp` (from `kit-day-2627.jpg`) | Shop — hero poster | supplied by the site owner (club Kit Day 26/27 artwork) | owner's own — unconfirmed in writing | no | n/a | in use |
+| `images/kit-wasps.webp`, `kit-panthers.webp`, `kit-hawks.webp`, `kit-bears.webp`, `kit-dragons.webp`, `kit-rhinos.webp` | Shop — Kids Football League team kits | supplied by the site owner (product photos of the 26/27 kits) | owner's own — unconfirmed in writing | no | n/a | in use |
+
 ## Added on `content-updates` — TEMPORARY
 
 | Image | Where used | Source | Licence | People recognisable? | Consent confirmed? | Status |
