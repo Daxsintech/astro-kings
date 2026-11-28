@@ -252,6 +252,30 @@ export function NottsOlympic(){
         </div>
       </Section>
 
+      {/* ---------- new season, new kit (26/27 Kit Day poster) ---------- */}
+      <section className="mx-auto mt-24 max-w-6xl px-6">
+        <Glass strong className="overflow-hidden rounded-[34px]">
+          <div className="grid items-center lg:grid-cols-[1fr_minmax(0,420px)]">
+            <div className="p-8 md:p-12">
+              <div className="inline-flex items-center gap-2 rounded-full px-3 py-1 text-[11px] font-semibold uppercase tracking-wide" style={{background:RED+'22',color:RED}}>kit day · 26/27</div>
+              <h3 className="hero-title mt-4 text-4xl font-semibold md:text-5xl">New season. New kit.</h3>
+              <p className="mt-5 max-w-lg text-[16px] leading-relaxed text-white/75">
+                The 26/27 Notts Olympic kits have landed — and the Kids Football League teams have fresh kits for the
+                new season too. Pick yours up at the Astro Kings football shop.
+              </p>
+              <div className="mt-7 flex flex-wrap gap-3">
+                <Btn href="#shop" kind="primary" iconEnd={I.arrow({})}>See the kits in the shop</Btn>
+              </div>
+            </div>
+            <div className="p-4 pt-0 lg:p-5 lg:pl-0">
+              <img src="/images/kit-day-2627.webp" width={1088} height={1445} loading="lazy" decoding="async" draggable="false"
+                alt="Kit Day poster: new Notts Olympic shirts laid out on grass, with the words “Kit Day — new season, new kit, 26/27”"
+                className="block h-auto w-full rounded-[26px]" />
+            </div>
+          </div>
+        </Glass>
+      </section>
+
       {/* ---------- teams ---------- */}
       <Section eyebrow="who plays" title="Our teams">
         <div className="grid gap-4 md:grid-cols-2">
