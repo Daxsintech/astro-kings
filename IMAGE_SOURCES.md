@@ -12,8 +12,8 @@ recognisable, **consent confirmed** (children: written parental consent).
 
 | Image | Where used | Source | Licence | People recognisable? | Consent confirmed? | Status |
 |---|---|---|---|---|---|---|
-| `images/kit-day-2627.webp` (from `kit-day-2627.jpg`) | Shop — hero poster | supplied by the site owner (club Kit Day 26/27 artwork) | owner's own — unconfirmed in writing | no | n/a | in use |
-| `images/kit-wasps.webp`, `kit-panthers.webp`, `kit-hawks.webp`, `kit-bears.webp`, `kit-dragons.webp`, `kit-rhinos.webp` | Shop — Kids Football League team kits | supplied by the site owner (product photos of the 26/27 kits) | owner's own — unconfirmed in writing | no | n/a | in use |
+| `images/kit-day-2627.webp` (from `kit-day-2627.jpg`) | Shop — hero poster; Notts Olympic — "New season. New kit." section | supplied by the site owner (club Kit Day 26/27 artwork) | owner's own — unconfirmed in writing | no | n/a | in use |
+| `images/kit-wasps.webp`, `kit-panthers.webp`, `kit-hawks.webp`, `kit-bears.webp`, `kit-dragons.webp`, `kit-rhinos.webp` | Shop — Kids Football League team kits (click to enlarge) | supplied by the site owner (product photos of the 26/27 kits) | owner's own — unconfirmed in writing | no | n/a | in use |
 
 ## Added on `content-updates` — TEMPORARY
 

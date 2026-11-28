@@ -10,6 +10,7 @@
    prices, sizes and stock. Kit photos were supplied by the club (see
    IMAGE_SOURCES.md). */
 
+import { useState, useEffect, useRef } from 'react';
 import { I } from '../lib/icons.jsx';
 import { CONTACT } from '../lib/data.js';
 import { Glass, Btn, Logo } from '../components/ui.jsx';
@@ -35,7 +36,63 @@ const PRODUCTS = [
   { name:'Water bottles',              desc:'Squeeze bottles for training and matches.' },
 ];
 
+/* KitViewer — full-screen view of one kit photo. Esc / backdrop / × closes,
+   ← → (keys or buttons) step through the kits. Page scroll is locked while open
+   and focus returns to the card that opened it. */
+function KitViewer({ index, onClose, onStep }){
+  const k = KITS[index];
+  const closeRef = useRef(null);
+  useEffect(()=>{
+    const opener = document.activeElement;
+    const prevOverflow = document.body.style.overflow;
+    document.body.style.overflow = 'hidden';
+    closeRef.current?.focus();
+    const onKey = (e)=>{
+      if (e.key==='Escape') onClose();
+      else if (e.key==='ArrowRight') onStep(1);
+      else if (e.key==='ArrowLeft') onStep(-1);
+    };
+    window.addEventListener('keydown', onKey);
+    return ()=>{ window.removeEventListener('keydown', onKey); document.body.style.overflow = prevOverflow; opener?.focus?.(); };
+  }, []);  // eslint-disable-line react-hooks/exhaustive-deps
+
+  const arrow = 'absolute top-1/2 grid h-11 w-11 -translate-y-1/2 place-items-center rounded-full bg-black/55 text-white backdrop-blur-sm transition hover:bg-black/75';
+  return (
+    <div role="dialog" aria-modal="true" aria-label={`${k.team} 26/27 kit`}
+      className="fixed inset-0 z-[100] flex items-center justify-center bg-black/85 p-4 backdrop-blur-sm pop md:p-10"
+      onClick={onClose}>
+      <figure className="relative w-full max-w-5xl" onClick={(e)=>e.stopPropagation()}>
+        <img src={k.img} width={1008} height={756} draggable="false"
+          alt={`${k.team} 26/27 kit — ${k.colours.toLowerCase()} shirt and shorts`}
+          className="block max-h-[78vh] w-full rounded-3xl object-contain" />
+        <button type="button" onClick={()=>onStep(-1)} aria-label="previous kit" className={arrow+' left-3'}>
+          <span style={{width:20,height:20,transform:'rotate(180deg)'}}>{I.chev({})}</span>
+        </button>
+        <button type="button" onClick={()=>onStep(1)} aria-label="next kit" className={arrow+' right-3'}>
+          <span style={{width:20,height:20}}>{I.chev({})}</span>
+        </button>
+        <figcaption className="mt-4 flex items-center justify-between gap-4">
+          <div className="flex items-center gap-3">
+            <img src={k.logo} alt="" width={40} height={40} className="h-10 w-10 object-contain" />
+            <div>
+              <div className="text-[17px] font-medium text-white">{k.team}</div>
+              <div className="text-[13px] text-white/60">{k.colours} · shirt & shorts · {index+1} of {KITS.length}</div>
+            </div>
+          </div>
+          <button ref={closeRef} type="button" onClick={onClose} aria-label="close"
+            className="grid h-11 w-11 shrink-0 place-items-center rounded-full bg-white/10 text-white transition hover:bg-white/20 focus-visible:outline-solid focus-visible:outline-2"
+            style={{outlineColor:TEAL}}>
+            <span style={{width:20,height:20}}>{I.x({})}</span>
+          </button>
+        </figcaption>
+      </figure>
+    </div>
+  );
+}
+
 export function Shop(){
+  const [open, setOpen] = useState(null);   // index of the kit shown full-size, or null
+  const step = (d)=> setOpen(i => (i + d + KITS.length) % KITS.length);
   return (
     /* scope the brand accent to TEAL for this page */
     <div style={{ '--accent': TEAL, '--accent-2': '#7FE6DC' }}>
@@ -80,10 +137,17 @@ export function Shop(){
             <h2 className="mt-10 text-[13px] font-medium uppercase tracking-[.2em] text-white/55">Kids Football League team kits</h2>
             <div className="mt-4 grid gap-4 sm:grid-cols-2">
               {KITS.map((k,i)=>(
-                <Glass key={k.team} className="overflow-hidden rounded-3xl transition-transform duration-300 hover:-translate-y-1 fade-up" style={{animationDelay:(i*.05)+'s'}}>
-                  <img src={k.img} width={1008} height={756} loading="lazy" decoding="async" draggable="false"
-                    alt={`${k.team} 26/27 kit — ${k.colours.toLowerCase()} shirt and shorts`}
-                    className="block aspect-4/3 h-auto w-full object-cover" />
+                <Glass as="button" type="button" key={k.team} onClick={()=>setOpen(i)} aria-label={`view the ${k.team} kit full size`}
+                  className="group block w-full cursor-zoom-in overflow-hidden rounded-3xl text-left transition-transform duration-300 hover:-translate-y-1 fade-up focus-visible:outline-solid focus-visible:outline-2 focus-visible:outline-offset-2"
+                  style={{animationDelay:(i*.05)+'s', outlineColor:TEAL}}>
+                  <div className="relative overflow-hidden">
+                    <img src={k.img} width={1008} height={756} loading="lazy" decoding="async" draggable="false"
+                      alt={`${k.team} 26/27 kit — ${k.colours.toLowerCase()} shirt and shorts`}
+                      className="block aspect-4/3 h-auto w-full object-cover transition-transform duration-500 group-hover:scale-[1.04]" />
+                    <span className="absolute right-3 bottom-3 rounded-full bg-black/60 px-2.5 py-1 text-[11px] font-medium text-white opacity-0 backdrop-blur-sm transition group-hover:opacity-100 group-focus-visible:opacity-100">
+                      Tap to enlarge
+                    </span>
+                  </div>
                   <div className="flex items-center gap-3 p-4">
                     <img src={k.logo} alt="" width={36} height={36} loading="lazy" className="h-9 w-9 shrink-0 object-contain" />
                     <div className="min-w-0">
@@ -133,6 +197,7 @@ export function Shop(){
         </Glass>
       </section>
       <Footer />
+      {open!==null ? <KitViewer index={open} onClose={()=>setOpen(null)} onStep={step} /> : null}
     </div>
   );
 }
