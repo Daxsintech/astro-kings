@@ -12,7 +12,7 @@
 
 import { I } from '../lib/icons.jsx';
 import { CONTACT } from '../lib/data.js';
-import { Glass, Btn } from '../components/ui.jsx';
+import { Glass, Btn, Logo } from '../components/ui.jsx';
 import { Footer } from '../components/Nav.jsx';
 
 const TEAL = '#22C3B8';
@@ -115,11 +115,16 @@ export function Shop(){
         </div>
 
         {/* order / contact callout */}
-        <Glass strong className="relative mt-10 flex flex-col items-center gap-4 overflow-hidden rounded-[30px] p-8 text-center md:flex-row md:justify-between md:text-left">
-          <div className="pointer-events-none absolute -right-16 -top-16 h-56 w-56 rounded-full opacity-20 blur-3xl" style={{background:TEAL}}></div>
-          <div className="relative">
-            <div className="text-[18px] font-medium">Need a kit in a specific size?</div>
-            <p className="mt-1 text-[14px] text-white/60">Ask at reception or get in touch — we can order Notts Olympic kits and training wear in for you.</p>
+        {/* The teal glow is a background on the box itself: `.glass > *` forces children to
+            position:relative, so an absolutely-positioned glow div would take up space. */}
+        <Glass strong className="mt-10 flex flex-col items-center gap-5 overflow-hidden rounded-[30px] p-8 text-center md:flex-row md:justify-between md:text-left"
+          style={{ backgroundImage:'radial-gradient(260px 200px at 100% 0%, rgba(34,195,184,.22), transparent 70%)' }}>
+          <div className="flex flex-col items-center gap-5 md:flex-row">
+            <Logo h={52} className="shrink-0" />
+            <div>
+              <div className="text-[18px] font-medium">Need a kit in a specific size?</div>
+              <p className="mt-1 text-[14px] text-white/60">Ask at reception or get in touch — we can order Notts Olympic kits and training wear in for you.</p>
+            </div>
           </div>
           <div className="relative flex shrink-0 items-center gap-2">
             <Btn href={'tel:'+CONTACT.phone.replace(/\s/g,'')} kind="outline" icon={I.clock({})} aria-label={'call '+CONTACT.phone}>{CONTACT.phone}</Btn>
