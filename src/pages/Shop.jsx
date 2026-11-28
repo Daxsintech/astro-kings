@@ -120,7 +120,7 @@ export function Shop(){
         <Glass strong className="mt-10 flex flex-col items-center gap-5 overflow-hidden rounded-[30px] p-8 text-center md:flex-row md:justify-between md:text-left"
           style={{ backgroundImage:'radial-gradient(260px 200px at 100% 0%, rgba(34,195,184,.22), transparent 70%)' }}>
           <div className="flex flex-col items-center gap-5 md:flex-row">
-            <Logo h={52} className="shrink-0" />
+            <Logo h={84} className="shrink-0" />
             <div>
               <div className="text-[18px] font-medium">Need a kit in a specific size?</div>
               <p className="mt-1 text-[14px] text-white/60">Ask at reception or get in touch — we can order Notts Olympic kits and training wear in for you.</p>
